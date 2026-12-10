@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redis Cluster Migration · Heeguk Son</title>
-<meta name="description" content="Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.">
+<meta name="description" content="Migrated production Redis clusters without downtime using dual writes and runtime traffic switching.">
 <meta name="author" content="Heeguk Son">
 <meta name="theme-color" content="#08090A">
 <link rel="canonical" href="https://heeguk.github.io/projects/redis-migration/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://heeguk.github.io/projects/redis-migration/">
 <meta property="og:title" content="Redis Cluster Migration · Heeguk Son">
-<meta property="og:description" content="Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.">
+<meta property="og:description" content="Migrated production Redis clusters without downtime using dual writes and runtime traffic switching.">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
 <div class="detail">
   <header class="detail-head">
     <h1 class="title">Redis Cluster Migration</h1>
-    <p class="hero-text">Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.</p>
+    <p class="hero-text">Migrated production Redis clusters without downtime using dual writes and runtime traffic switching.</p>
     <div class="meta-row">
       <span>NAVER Corporation</span><span class="meta-dot" aria-hidden="true">·</span><span>2026</span>
       <span class="meta-chips"><span class="chip">Redis</span><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Load Testing</span></span>
@@ -71,16 +71,16 @@
   <div class="brief">
     <section class="brief-row" aria-labelledby="challenge">
       <h2 id="challenge">Challenge</h2>
-      <div class="brief-body"><p>Replacing production Redis infrastructure required validating its capacity under real workloads while maintaining service availability. Conventional load testing could not generate the required traffic volume, and the migration needed an immediate rollback mechanism.</p></div>
+      <div class="brief-body"><p>Migrating production Redis clusters required validating the new infrastructure at scale while ensuring service availability and immediate rollback.</p></div>
     </section>
     <section class="brief-row" aria-labelledby="approach">
       <h2 id="approach">Approach<span class="brief-note">My contributions</span></h2>
-      <dl class="brief-body approach"><div><dt>Production workload replay</dt><dd>Built batch-based replay tools that reproduced production Redis traffic at approximately 200K operations per second, beyond what the existing Locust-based load testing could generate.</dd></div><div><dt>Dual writes</dt><dd>Implemented dual writes to keep the old and new Redis clusters updated throughout the migration.</dd></div><div><dt>Runtime read switch</dt><dd>Implemented a runtime switch with old-only, dual-read, and new-only modes, enabling a controlled read cutover and immediate rollback without redeploying applications.</dd></div><div><dt>Rollback and capacity revalidation</dt><dd>When the new clusters could not handle the production read workload during the first cutover, read traffic was switched back to the old clusters immediately. The cutover was completed after hardware upgrades and renewed capacity validation.</dd></div></dl>
+      <dl class="brief-body approach"><div><dt>Production workload replay</dt><dd>Built batch jobs to replay Redis workloads at 200K operations per second, overcoming the limitations of the existing Locust-based testing setup.</dd></div><div><dt>Dual writes</dt><dd>Implemented dual writes to keep the old and new Redis clusters updated during the migration.</dd></div><div><dt>Runtime read switch</dt><dd>Implemented old-only, dual-read, and new-only modes for controlled cutover and immediate rollback without application redeployment.</dd></div></dl>
     </section>
     <section class="brief-row" aria-labelledby="outcome">
       <h2 id="outcome">Outcome</h2>
       <div class="brief-body">
-        <p>Completed the Redis migration without service downtime. The runtime switch enabled an immediate rollback when the new infrastructure hit capacity limits, so the migration could be completed safely after hardware upgrades.</p>
+        <p>Rolled back immediately when the new clusters could not handle the read workload. Completed the migration without downtime after hardware upgrades.</p>
         <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">200K ops/s</dt><dd class="cell-text">Redis workload replayed for capacity validation</dd></div><div class="cell"><dt class="stat-value">Zero</dt><dd class="cell-text">downtime during the migration</dd></div></dl>
       </div>
     </section>

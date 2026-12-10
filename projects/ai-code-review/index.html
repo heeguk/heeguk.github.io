@@ -71,16 +71,16 @@
   <div class="brief">
     <section class="brief-row" aria-labelledby="challenge">
       <h2 id="challenge">Challenge</h2>
-      <div class="brief-body"><p>A four-engineer team maintaining many production services faced a growing code review bottleneck. Many team-specific engineering guidelines relied on human judgment and were difficult to enforce through conventional static checks.</p></div>
+      <div class="brief-body"><p>Manual code reviews became a bottleneck for a four-person engineering team maintaining multiple production services.</p></div>
     </section>
     <section class="brief-row" aria-labelledby="approach">
       <h2 id="approach">Approach<span class="brief-note">My contributions</span></h2>
-      <dl class="brief-body approach"><div><dt>Context-aware review</dt><dd>Built a review pipeline that sends pull request diffs, relevant repository context, and team-specific engineering guidelines to an LLM.</dd></div><div><dt>CI-integrated automation</dt><dd>Integrated the reviewer into GitHub Actions, automatically posting findings as pull request comments within the team’s existing review workflow.</dd></div><div><dt>Guideline-based review</dt><dd>Extended automated review beyond static checks by applying written engineering guidelines to flag potential bugs, mistakes, and guideline violations.</dd></div></dl>
+      <dl class="brief-body approach"><div><dt>Context-aware review</dt><dd>Built an LLM-based reviewer using pull request diffs, repository context, and team-specific engineering guidelines to identify potential bugs and guideline violations.</dd></div><div><dt>CI-integrated automation</dt><dd>Integrated the reviewer into GitHub Actions, automatically posting findings directly on pull requests.</dd></div></dl>
     </section>
     <section class="brief-row" aria-labelledby="outcome">
       <h2 id="outcome">Outcome</h2>
       <div class="brief-body">
-        <p>Human-authored review comments per pull request decreased by about 40% after the tool was introduced, so engineers had fewer comments to write. Other teams subsequently adopted the same approach.</p>
+        <p>Human-authored review comments per pull request decreased by approximately 40% after introducing the tool. Other teams subsequently adopted the same approach.</p>
         <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">~40%</dt><dd class="cell-text">fewer human-authored review comments per PR</dd></div><div class="cell"><dt class="stat-value">21 → 13</dt><dd class="cell-text">average human-authored review comments per PR</dd></div></dl>
       </div>
     </section>

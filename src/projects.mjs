@@ -32,7 +32,7 @@ export const projects = [
       { value: 'Zero', label: 'downtime during the migration' },
     ],
     challenge:
-      'A major data center outage in Korea highlighted the limitations of our existing architecture and the need for cross-region fault tolerance.',
+      'A major data center outage in Korea highlighted the need for cross-region fault tolerance.',
     approach: [
       {
         title: 'Incremental application migration',
@@ -51,15 +51,14 @@ export const projects = [
       'Completed the migration without downtime. Failure testing confirmed that a single surviving cluster could sustain the team’s full production-scale API traffic.',
     figures: [
       { diagram: 'multi-region-migration.svg', label: 'Topology' },
-      { diagram: 'multi-region-failure-test.svg', label: 'Failure test', caption: 'Test scenario, not a production incident.' },
+      { diagram: 'multi-region-failure-test.svg', label: 'Failure test' },
     ],
   },
   {
     slug: 'redis-migration',
     category: 'reliability',
     title: 'Redis Cluster Migration',
-    summary:
-      'Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.',
+    summary: 'Migrated production Redis clusters without downtime using dual writes and runtime traffic switching.',
     company: 'NAVER Corporation',
     period: '2026',
     technologies: ['Redis', 'Java', 'Spring Boot', 'Load Testing'],
@@ -68,28 +67,23 @@ export const projects = [
       { value: 'Zero', label: 'downtime during the migration' },
     ],
     challenge:
-      'Replacing production Redis infrastructure required validating its capacity under real workloads while maintaining service availability. ' +
-      'Conventional load testing could not generate the required traffic volume, and the migration needed an immediate rollback mechanism.',
+      'Migrating production Redis clusters required validating the new infrastructure at scale while ensuring service availability and immediate rollback.',
     approach: [
       {
         title: 'Production workload replay',
-        text: 'Built batch-based replay tools that reproduced production Redis traffic at approximately 200K operations per second, beyond what the existing Locust-based load testing could generate.',
+        text: 'Built batch jobs to replay Redis workloads at 200K operations per second, overcoming the limitations of the existing Locust-based testing setup.',
       },
       {
         title: 'Dual writes',
-        text: 'Implemented dual writes to keep the old and new Redis clusters updated throughout the migration.',
+        text: 'Implemented dual writes to keep the old and new Redis clusters updated during the migration.',
       },
       {
         title: 'Runtime read switch',
-        text: 'Implemented a runtime switch with old-only, dual-read, and new-only modes, enabling a controlled read cutover and immediate rollback without redeploying applications.',
-      },
-      {
-        title: 'Rollback and capacity revalidation',
-        text: 'When the new clusters could not handle the production read workload during the first cutover, read traffic was switched back to the old clusters immediately. The cutover was completed after hardware upgrades and renewed capacity validation.',
+        text: 'Implemented old-only, dual-read, and new-only modes for controlled cutover and immediate rollback without application redeployment.',
       },
     ],
     outcome:
-      'Completed the Redis migration without service downtime. The runtime switch enabled an immediate rollback when the new infrastructure hit capacity limits, so the migration could be completed safely after hardware upgrades.',
+      'Rolled back immediately when the new clusters could not handle the read workload. Completed the migration without downtime after hardware upgrades.',
     figures: [{ diagram: 'redis-migration.svg', label: 'Migration mechanism' }],
   },
   {
@@ -122,7 +116,7 @@ export const projects = [
       },
     ],
     outcome:
-      'Schema-driven resyncs could run alongside real-time traffic, sustaining 10K combined events per second without increasing real-time processing lag.',
+      'Sustained large-scale product resyncs alongside real-time updates, processing 10K combined events per second without increasing real-time processing lag.',
     figures: [{ diagram: 'kafka-resync.svg', label: 'Event flow' }],
   },
   {
@@ -137,25 +131,19 @@ export const projects = [
       { value: '~40%', label: 'fewer human-authored review comments per PR' },
       { value: '21 → 13', label: 'average human-authored review comments per PR' },
     ],
-    challenge:
-      'A four-engineer team maintaining many production services faced a growing code review bottleneck. ' +
-      'Many team-specific engineering guidelines relied on human judgment and were difficult to enforce through conventional static checks.',
+    challenge: 'Manual code reviews became a bottleneck for a four-person engineering team maintaining multiple production services.',
     approach: [
       {
         title: 'Context-aware review',
-        text: 'Built a review pipeline that sends pull request diffs, relevant repository context, and team-specific engineering guidelines to an LLM.',
+        text: 'Built an LLM-based reviewer using pull request diffs, repository context, and team-specific engineering guidelines to identify potential bugs and guideline violations.',
       },
       {
         title: 'CI-integrated automation',
-        text: 'Integrated the reviewer into GitHub Actions, automatically posting findings as pull request comments within the team’s existing review workflow.',
-      },
-      {
-        title: 'Guideline-based review',
-        text: 'Extended automated review beyond static checks by applying written engineering guidelines to flag potential bugs, mistakes, and guideline violations.',
+        text: 'Integrated the reviewer into GitHub Actions, automatically posting findings directly on pull requests.',
       },
     ],
     outcome:
-      'Human-authored review comments per pull request decreased by about 40% after the tool was introduced, so engineers had fewer comments to write. Other teams subsequently adopted the same approach.',
+      'Human-authored review comments per pull request decreased by approximately 40% after introducing the tool. Other teams subsequently adopted the same approach.',
     figures: [{ diagram: 'ai-code-review.svg', label: 'Review workflow' }],
   },
   {
@@ -168,18 +156,18 @@ export const projects = [
     technologies: ['Claude Code', 'GitHub Actions', 'Jira'],
     outcomes: [
       { value: '10+', label: 'services analyzed' },
-      { value: 'Daily', label: 'automated analysis and report' },
+      { value: 'Daily', label: 'automated log analysis and reporting' },
       { value: 'Jira', label: 'tickets created automatically for critical findings' },
     ],
     challenge:
-      'High volumes of recurring warnings made it difficult to identify actionable production issues through manual log reviews.',
+      'A high volume of recurring warnings made it difficult to identify actionable production issues through manual log reviews.',
     approach: [
       {
         title: 'Scheduled agent execution',
         text: 'Automated daily log collection and analysis using Claude Code, custom skills, and GitHub Actions.',
       },
       {
-        title: 'Persistent operational knowledge',
+        title: 'Version-controlled knowledge base',
         text: 'Built a version-controlled knowledge base of the team’s previous triage decisions.',
       },
       {
