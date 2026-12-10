@@ -116,7 +116,7 @@ export const projects = [
       },
     ],
     outcome:
-      'Enabled large-scale product resyncs without disrupting real-time updates. The pipeline processed 10K combined events per second with no increase in real-time processing lag.',
+      'Enabled large-scale product resyncs, processing 10K combined events per second without increasing real-time processing lag.',
     figures: [{ diagram: 'kafka-resync.svg', label: 'Event flow' }],
   },
   {
