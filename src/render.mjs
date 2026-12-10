@@ -2,7 +2,7 @@
 // Every page uses the same app shell: persistent sidebar + inset main panel with a top bar.
 import { readFileSync } from 'node:fs';
 import { site, experience, education, naver, stack, architecture } from './site.mjs';
-import { categories, orderedProjects } from './projects.mjs';
+import { categories, projects, orderedProjects, homeProjects } from './projects.mjs';
 
 const diagramDir = new URL('./diagrams/', import.meta.url);
 const diagram = (file) => readFileSync(new URL(file, diagramDir), 'utf8').trim();
@@ -163,7 +163,7 @@ function projectRows(items) {
       (p) => `<a class="list-row list-link" href="${projectUrl(p)}">
         ${icons.doc}
         <div class="row-main"><span class="row-title">${esc(p.title)}</span><span class="row-sub">${p.summary}</span></div>
-        <span class="row-meta">${esc(p.period)}</span>
+        ${p.period ? `<span class="row-meta">${esc(p.period)}</span>` : ''}
       </a>`,
     )
     .join('');
@@ -215,7 +215,7 @@ export function renderHome() {
 
   <section class="block" aria-labelledby="h-projects">
     <h2 class="block-title" id="h-projects">Projects</h2>
-    <div class="list">${projectRows(orderedProjects())}</div>
+    <div class="list">${projectRows(homeProjects.map((slug) => projects.find((p) => p.slug === slug)))}</div>
     <a class="text-link" href="/projects/">View all ${icons.arrowRight}</a>
   </section>
 </div>`;
@@ -276,7 +276,7 @@ export function renderProject(p) {
     <h1 class="title">${esc(p.title)}</h1>
     <p class="hero-text">${p.summary}</p>
     <div class="meta-row">
-      <span>${esc(p.company)}</span><span class="meta-dot" aria-hidden="true">·</span><span>${esc(p.period)}</span>
+      <span>${esc(p.company)}</span>${p.period ? `<span class="meta-dot" aria-hidden="true">·</span><span>${esc(p.period)}</span>` : ''}
       <span class="meta-chips">${p.technologies.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>
     </div>
   </header>

@@ -424,6 +424,7 @@ a.icon-btn:hover { background: var(--hover); color: var(--text); }
 .d-line-thick { stroke-width: 2.6; }
 .d-mk { fill: var(--text-4); }
 .d-mk-accent { fill: var(--accent); }
+.d-mk-danger { fill: var(--danger); }
 .d-dim { opacity: 0.4; }
 .d-heading { fill: var(--text); font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .d-title { fill: var(--text); font-family: var(--font-sans); font-size: 14px; font-weight: 600; }

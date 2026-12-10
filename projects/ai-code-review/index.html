@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Powered Code Review · Heeguk Son</title>
+<meta name="description" content="Built an automated AI code reviewer that applies team-specific engineering guidelines to pull requests.">
+<meta name="author" content="Heeguk Son">
+<meta name="theme-color" content="#08090A">
+<link rel="canonical" href="https://heeguk.github.io/projects/ai-code-review/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heeguk.github.io/projects/ai-code-review/">
+<meta property="og:title" content="AI-Powered Code Review · Heeguk Son">
+<meta property="og:description" content="Built an automated AI code reviewer that applies team-specific engineering guidelines to pull requests.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+    <a class="profile" href="/">
+      <span class="monogram" aria-hidden="true">HS</span>
+      <span class="profile-text"><span class="profile-name">Heeguk Son</span><span class="profile-role">Backend Software Engineer</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Primary">
+      <div class="nav-group">
+        <a class="nav-item" href="/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7 8 2.5 13.5 7v6a.5.5 0 0 1-.5.5h-3v-4h-4v4H3a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></a>
+      </div>
+      <div class="nav-section" role="group" aria-labelledby="nav-projects">
+        <p class="nav-section-title" id="nav-projects">Projects</p>
+        <div class="nav-group">
+        <p class="nav-heading">Infrastructure &amp; Reliability</p>
+        <a class="nav-item" href="/projects/multi-region/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Multi-Region Migration</span></a><a class="nav-item" href="/projects/redis-migration/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Redis Cluster Migration</span></a>
+      </div><div class="nav-group">
+        <p class="nav-heading">Distributed Systems</p>
+        <a class="nav-item" href="/projects/kafka-resync/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Kafka Resync Pipeline</span></a>
+      </div><div class="nav-group">
+        <p class="nav-heading">Engineering Productivity</p>
+        <a class="nav-item is-active" href="/projects/ai-code-review/" aria-current="page"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>AI-Powered Code Review</span></a><a class="nav-item" href="/projects/log-triage/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>AI-Powered Log Triage</span></a>
+      </div>
+      </div>
+    </nav>
+    <div class="sidebar-foot"><a class="nav-item nav-item-muted" href="mailto:heeguk.son@wisc.edu"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg><span>Email</span></a><a class="nav-item nav-item-muted" href="https://www.linkedin.com/in/heeguk-son" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 7v4M5.5 5v.01M8 11V7m0 1.8c0-1 .7-1.8 1.7-1.8s1.3.7 1.3 1.6V11"/></svg><span>LinkedIn</span><span class="nav-ext"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span></a></div>
+  </aside>
+  <div class="scrim" hidden></div>
+  <div class="panel">
+    <div class="topbar">
+    <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span class="crumb-sep" aria-hidden="true">›</span><a href="/projects/">Engineering Productivity</a><span class="crumb-sep" aria-hidden="true">›</span><span class="crumb-current" aria-current="page">AI-Powered Code Review</span></nav>
+    <div class="topbar-right"><span class="stepper">
+    <span class="stepper-count">4 / 5</span>
+    <a class="icon-btn" href="/projects/kafka-resync/" aria-label="Previous project: Kafka Resync Pipeline"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10 3.5-3.5 3.5 3.5"/></svg></a>
+    <a class="icon-btn" href="/projects/log-triage/" aria-label="Next project: AI-Powered Log Triage"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg></a>
+  </span></div>
+  </div>
+    <main id="main" class="main">
+<div class="detail">
+  <header class="detail-head">
+    <h1 class="title">AI-Powered Code Review</h1>
+    <p class="hero-text">Built an automated AI code reviewer that applies team-specific engineering guidelines to pull requests.</p>
+    <div class="meta-row">
+      <span>NAVER Corporation</span><span class="meta-dot" aria-hidden="true">·</span><span>Dec 2024 – Mar 2025</span>
+      <span class="meta-chips"><span class="chip">GitHub Actions</span><span class="chip">LLM APIs</span></span>
+    </div>
+  </header>
+
+  <div class="brief">
+    <section class="brief-row" aria-labelledby="challenge">
+      <h2 id="challenge">Challenge</h2>
+      <div class="brief-body"><p>A four-engineer team maintaining many production services faced a growing code review bottleneck. Many team-specific engineering guidelines relied on human judgment and were difficult to enforce through conventional static checks.</p></div>
+    </section>
+    <section class="brief-row" aria-labelledby="approach">
+      <h2 id="approach">Approach<span class="brief-note">My contributions</span></h2>
+      <dl class="brief-body approach"><div><dt>Context-aware review</dt><dd>Built a review pipeline that sends pull request diffs, relevant repository context, and team-specific engineering guidelines to an LLM.</dd></div><div><dt>CI-integrated automation</dt><dd>Integrated the reviewer into GitHub Actions, automatically posting findings as pull request comments within the team’s existing review workflow.</dd></div><div><dt>Guideline-based review</dt><dd>Extended automated review beyond static checks by applying written engineering guidelines to flag potential bugs, mistakes, and guideline violations.</dd></div></dl>
+    </section>
+    <section class="brief-row" aria-labelledby="outcome">
+      <h2 id="outcome">Outcome</h2>
+      <div class="brief-body">
+        <p>Human-authored review comments per pull request decreased by about 40% after the tool was introduced, so engineers had fewer comments to write. Other teams subsequently adopted the same approach.</p>
+        <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">~40%</dt><dd class="cell-text">fewer human-authored review comments per PR</dd></div><div class="cell"><dt class="stat-value">21 → 13</dt><dd class="cell-text">average human-authored review comments per PR</dd></div></dl>
+      </div>
+    </section>
+  </div>
+
+  <section class="figures" aria-label="Diagrams"><figure class="figure">
+  <figcaption class="figure-label">Review workflow</figcaption>
+  <div class="plate"><svg viewBox="0 0 800 330" role="img" aria-labelledby="cr-t cr-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="cr-t">AI code review workflow</title>
+  <desc id="cr-d">A pull request triggers a GitHub Actions workflow. The AI reviewer calls an LLM API with three inputs: the code diff, relevant repository context, and the team's engineering guidelines. It posts review comments on the pull request, where engineers review and discuss them.</desc>
+  <defs>
+    <marker id="cr-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="cr-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
+  </defs>
+
+  <!-- Trigger -->
+  <rect class="d-node" x="24" y="30" width="190" height="64" rx="6"/>
+  <text class="d-title" x="40" y="57">Pull request</text>
+  <text class="d-sub" x="40" y="77">on GitHub</text>
+
+  <line class="d-line" x1="214" y1="62" x2="280" y2="62" marker-end="url(#cr-mk)"/>
+  <text class="d-sub" x="247" y="54" text-anchor="middle">triggers</text>
+
+  <!-- Inputs -->
+  <rect class="d-group" x="24" y="114" width="190" height="196" rx="8"/>
+  <text class="d-label" x="38" y="134">REVIEW INPUTS</text>
+  <rect class="d-inner" x="36" y="146" width="166" height="44" rx="5"/>
+  <text class="d-sub d-sub-2" x="50" y="173">Code diff</text>
+  <rect class="d-inner" x="36" y="200" width="166" height="44" rx="5"/>
+  <text class="d-sub d-sub-2" x="50" y="227">Repository context</text>
+  <rect class="d-inner d-inner-accent" x="36" y="254" width="166" height="44" rx="5"/>
+  <text class="d-sub d-sub-2" x="50" y="281">Engineering guidelines</text>
+
+  <line class="d-line" x1="202" y1="168" x2="280" y2="168" marker-end="url(#cr-mk)"/>
+  <line class="d-line" x1="202" y1="222" x2="280" y2="222" marker-end="url(#cr-mk)"/>
+  <line class="d-line-accent" x1="202" y1="276" x2="280" y2="276" marker-end="url(#cr-mka)"/>
+
+  <!-- Reviewer -->
+  <rect class="d-node" x="284" y="30" width="210" height="280" rx="6"/>
+  <text class="d-label" x="300" y="54">GITHUB ACTIONS</text>
+  <rect class="d-inner d-inner-accent" x="294" y="118" width="190" height="104" rx="5"/>
+  <text class="d-title" x="308" y="162">AI reviewer</text>
+  <text class="d-sub" x="308" y="182">calls an LLM API</text>
+
+  <!-- Output -->
+  <line class="d-line" x1="494" y1="170" x2="576" y2="170" marker-end="url(#cr-mk)"/>
+  <text class="d-sub" x="535" y="162" text-anchor="middle">posts</text>
+
+  <rect class="d-node" x="580" y="138" width="196" height="64" rx="6"/>
+  <text class="d-title" x="596" y="165">Review comments</text>
+  <text class="d-sub" x="596" y="185">on the pull request</text>
+
+  <line class="d-line" x1="678" y1="202" x2="678" y2="242" marker-end="url(#cr-mk)"/>
+
+  <rect class="d-node" x="580" y="246" width="196" height="64" rx="6"/>
+  <text class="d-title" x="596" y="273">Engineers</text>
+  <text class="d-sub" x="596" y="293">review and discuss findings</text>
+</svg></div>
+  <p class="scroll-hint" aria-hidden="true">Scroll sideways to see the full diagram.</p>
+  
+</figure></section>
+
+  <a class="next-card" href="/projects/log-triage/"><span class="next-label">Next project</span><span class="next-title">AI-Powered Log Triage <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+</div>
+    </main>
+    <footer class="panel-foot">© 2026 Heeguk Son</footer>
+  </div>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

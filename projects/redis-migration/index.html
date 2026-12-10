@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis Cluster Migration · Heeguk Son</title>
+<meta name="description" content="Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.">
+<meta name="author" content="Heeguk Son">
+<meta name="theme-color" content="#08090A">
+<link rel="canonical" href="https://heeguk.github.io/projects/redis-migration/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heeguk.github.io/projects/redis-migration/">
+<meta property="og:title" content="Redis Cluster Migration · Heeguk Son">
+<meta property="og:description" content="Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+    <a class="profile" href="/">
+      <span class="monogram" aria-hidden="true">HS</span>
+      <span class="profile-text"><span class="profile-name">Heeguk Son</span><span class="profile-role">Backend Software Engineer</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Primary">
+      <div class="nav-group">
+        <a class="nav-item" href="/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7 8 2.5 13.5 7v6a.5.5 0 0 1-.5.5h-3v-4h-4v4H3a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></a>
+      </div>
+      <div class="nav-section" role="group" aria-labelledby="nav-projects">
+        <p class="nav-section-title" id="nav-projects">Projects</p>
+        <div class="nav-group">
+        <p class="nav-heading">Infrastructure &amp; Reliability</p>
+        <a class="nav-item" href="/projects/multi-region/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Multi-Region Migration</span></a><a class="nav-item is-active" href="/projects/redis-migration/" aria-current="page"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Redis Cluster Migration</span></a>
+      </div><div class="nav-group">
+        <p class="nav-heading">Distributed Systems</p>
+        <a class="nav-item" href="/projects/kafka-resync/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Kafka Resync Pipeline</span></a>
+      </div><div class="nav-group">
+        <p class="nav-heading">Engineering Productivity</p>
+        <a class="nav-item" href="/projects/ai-code-review/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>AI-Powered Code Review</span></a><a class="nav-item" href="/projects/log-triage/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>AI-Powered Log Triage</span></a>
+      </div>
+      </div>
+    </nav>
+    <div class="sidebar-foot"><a class="nav-item nav-item-muted" href="mailto:heeguk.son@wisc.edu"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg><span>Email</span></a><a class="nav-item nav-item-muted" href="https://www.linkedin.com/in/heeguk-son" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 7v4M5.5 5v.01M8 11V7m0 1.8c0-1 .7-1.8 1.7-1.8s1.3.7 1.3 1.6V11"/></svg><span>LinkedIn</span><span class="nav-ext"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span></a></div>
+  </aside>
+  <div class="scrim" hidden></div>
+  <div class="panel">
+    <div class="topbar">
+    <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span class="crumb-sep" aria-hidden="true">›</span><a href="/projects/">Infrastructure &amp; Reliability</a><span class="crumb-sep" aria-hidden="true">›</span><span class="crumb-current" aria-current="page">Redis Cluster Migration</span></nav>
+    <div class="topbar-right"><span class="stepper">
+    <span class="stepper-count">2 / 5</span>
+    <a class="icon-btn" href="/projects/multi-region/" aria-label="Previous project: Multi-Region Migration"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10 3.5-3.5 3.5 3.5"/></svg></a>
+    <a class="icon-btn" href="/projects/kafka-resync/" aria-label="Next project: Kafka Resync Pipeline"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg></a>
+  </span></div>
+  </div>
+    <main id="main" class="main">
+<div class="detail">
+  <header class="detail-head">
+    <h1 class="title">Redis Cluster Migration</h1>
+    <p class="hero-text">Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.</p>
+    <div class="meta-row">
+      <span>NAVER Corporation</span><span class="meta-dot" aria-hidden="true">·</span><span>2026</span>
+      <span class="meta-chips"><span class="chip">Redis</span><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">Load Testing</span></span>
+    </div>
+  </header>
+
+  <div class="brief">
+    <section class="brief-row" aria-labelledby="challenge">
+      <h2 id="challenge">Challenge</h2>
+      <div class="brief-body"><p>Replacing production Redis infrastructure required validating its capacity under real workloads while maintaining service availability. Conventional load testing could not generate the required traffic volume, and the migration needed an immediate rollback mechanism.</p></div>
+    </section>
+    <section class="brief-row" aria-labelledby="approach">
+      <h2 id="approach">Approach<span class="brief-note">My contributions</span></h2>
+      <dl class="brief-body approach"><div><dt>Production workload replay</dt><dd>Built batch-based replay tools that reproduced production Redis traffic at approximately 200K operations per second, beyond what the existing Locust-based load testing could generate.</dd></div><div><dt>Dual writes</dt><dd>Implemented dual writes to keep the old and new Redis clusters updated throughout the migration.</dd></div><div><dt>Runtime read switch</dt><dd>Implemented a runtime switch with old-only, dual-read, and new-only modes, enabling a controlled read cutover and immediate rollback without redeploying applications.</dd></div><div><dt>Rollback and capacity revalidation</dt><dd>When the new clusters could not handle the production read workload during the first cutover, read traffic was switched back to the old clusters immediately. The cutover was completed after hardware upgrades and renewed capacity validation.</dd></div></dl>
+    </section>
+    <section class="brief-row" aria-labelledby="outcome">
+      <h2 id="outcome">Outcome</h2>
+      <div class="brief-body">
+        <p>Completed the Redis migration without service downtime. The runtime switch enabled an immediate rollback when the new infrastructure hit capacity limits, so the migration could be completed safely after hardware upgrades.</p>
+        <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">200K ops/s</dt><dd class="cell-text">Redis workload replayed for capacity validation</dd></div><div class="cell"><dt class="stat-value">Zero</dt><dd class="cell-text">downtime during the migration</dd></div></dl>
+      </div>
+    </section>
+  </div>
+
+  <section class="figures" aria-label="Diagrams"><figure class="figure">
+  <figcaption class="figure-label">Migration mechanism</figcaption>
+  <div class="plate"><svg viewBox="0 0 980 470" role="img" aria-labelledby="rm-t rm-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="rm-t">Redis migration: dual writes and a runtime read switch</title>
+  <desc id="rm-d">A Java and Spring Boot application sits between the old Redis clusters and the new Redis clusters on NAVER Cloud. Dual writes send writes to both. A runtime read switch sends reads to the old clusters only, to both, or to the new clusters only, and can be changed without redeploying the application. Cutover: first, dual writes with reads on the old clusters; second, a read cutover that was rolled back to the old clusters because of capacity limits; third, the final cutover after a hardware upgrade.</desc>
+  <defs>
+    <marker id="rm-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="rm-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
+    <marker id="rm-mkd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-danger"/></marker>
+  </defs>
+
+  <!-- Old clusters -->
+  <rect class="d-node" x="24" y="96" width="232" height="152" rx="6"/>
+  <text class="d-title" x="42" y="124">Old Redis clusters</text>
+  <text class="d-sub" x="42" y="144">existing three-cluster setup</text>
+
+  <!-- Application -->
+  <rect class="d-node" x="374" y="30" width="232" height="272" rx="6"/>
+  <text class="d-label" x="390" y="54">APPLICATION</text>
+  <text class="d-sub" x="390" y="74">Java · Spring Boot</text>
+
+  <rect class="d-inner" x="390" y="92" width="200" height="60" rx="5"/>
+  <text class="d-title d-title-sm" x="404" y="116">Dual writes</text>
+  <text class="d-sub" x="404" y="136">writes go to both</text>
+
+  <rect class="d-inner d-inner-accent" x="390" y="182" width="200" height="104" rx="5"/>
+  <text class="d-title d-title-sm" x="404" y="206">Runtime read switch</text>
+  <text class="d-sub d-sub-2" x="404" y="228">old only · both · new only</text>
+  <text class="d-sub" x="404" y="250">changed at runtime,</text>
+  <text class="d-sub" x="404" y="268">no redeploy</text>
+
+  <!-- New clusters -->
+  <rect class="d-node" x="724" y="96" width="232" height="152" rx="6"/>
+  <text class="d-title" x="742" y="124">New Redis clusters</text>
+  <text class="d-sub" x="742" y="144">NAVER Cloud</text>
+
+  <!-- Writes -->
+  <line class="d-line" x1="390" y1="122" x2="260" y2="122" marker-end="url(#rm-mk)"/>
+  <text class="d-sub" x="315" y="114" text-anchor="middle">writes</text>
+  <line class="d-line" x1="590" y1="122" x2="720" y2="122" marker-end="url(#rm-mk)"/>
+  <text class="d-sub" x="665" y="114" text-anchor="middle">writes</text>
+
+  <!-- Reads -->
+  <line class="d-line-accent" x1="390" y1="222" x2="260" y2="222" marker-end="url(#rm-mka)"/>
+  <text class="d-accent-text" x="315" y="214" text-anchor="middle">reads</text>
+  <line class="d-line-accent" x1="590" y1="222" x2="720" y2="222" marker-end="url(#rm-mka)"/>
+  <text class="d-accent-text" x="665" y="214" text-anchor="middle">reads</text>
+
+  <!-- Cutover -->
+  <line class="d-divider" x1="24" y1="334" x2="956" y2="334"/>
+  <text class="d-label" x="24" y="362">CUTOVER</text>
+
+  <path class="d-line-danger" d="M 490 392 L 490 380 L 170 380 L 170 388" marker-end="url(#rm-mkd)"/>
+  <text class="d-danger-text" x="330" y="374" text-anchor="middle">rolled back: capacity limits</text>
+
+  <rect class="d-node" x="24" y="392" width="292" height="62" rx="6"/>
+  <text class="d-title d-title-sm" x="40" y="417">1 · Dual writes</text>
+  <text class="d-sub" x="40" y="439">reads stay on old clusters</text>
+
+  <line class="d-line" x1="316" y1="423" x2="340" y2="423" marker-end="url(#rm-mk)"/>
+
+  <rect class="d-node" x="344" y="392" width="292" height="62" rx="6"/>
+  <text class="d-title d-title-sm" x="360" y="417">2 · Read cutover</text>
+  <text class="d-sub" x="360" y="439">reads switched to new clusters</text>
+
+  <line class="d-line" x1="636" y1="423" x2="660" y2="423" marker-end="url(#rm-mk)"/>
+
+  <rect class="d-node-accent" x="664" y="392" width="292" height="62" rx="6"/>
+  <text class="d-title d-title-sm" x="680" y="417">3 · Final cutover</text>
+  <text class="d-sub" x="680" y="439">after hardware upgrade</text>
+</svg></div>
+  <p class="scroll-hint" aria-hidden="true">Scroll sideways to see the full diagram.</p>
+  
+</figure></section>
+
+  <a class="next-card" href="/projects/kafka-resync/"><span class="next-label">Next project</span><span class="next-title">Kafka Resync Pipeline <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+</div>
+    </main>
+    <footer class="panel-foot">© 2026 Heeguk Son</footer>
+  </div>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

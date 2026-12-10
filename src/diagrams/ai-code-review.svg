@@ -1,0 +1,51 @@
+<svg viewBox="0 0 800 330" role="img" aria-labelledby="cr-t cr-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="cr-t">AI code review workflow</title>
+  <desc id="cr-d">A pull request triggers a GitHub Actions workflow. The AI reviewer calls an LLM API with three inputs: the code diff, relevant repository context, and the team's engineering guidelines. It posts review comments on the pull request, where engineers review and discuss them.</desc>
+  <defs>
+    <marker id="cr-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="cr-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
+  </defs>
+
+  <!-- Trigger -->
+  <rect class="d-node" x="24" y="30" width="190" height="64" rx="6"/>
+  <text class="d-title" x="40" y="57">Pull request</text>
+  <text class="d-sub" x="40" y="77">on GitHub</text>
+
+  <line class="d-line" x1="214" y1="62" x2="280" y2="62" marker-end="url(#cr-mk)"/>
+  <text class="d-sub" x="247" y="54" text-anchor="middle">triggers</text>
+
+  <!-- Inputs -->
+  <rect class="d-group" x="24" y="114" width="190" height="196" rx="8"/>
+  <text class="d-label" x="38" y="134">REVIEW INPUTS</text>
+  <rect class="d-inner" x="36" y="146" width="166" height="44" rx="5"/>
+  <text class="d-sub d-sub-2" x="50" y="173">Code diff</text>
+  <rect class="d-inner" x="36" y="200" width="166" height="44" rx="5"/>
+  <text class="d-sub d-sub-2" x="50" y="227">Repository context</text>
+  <rect class="d-inner d-inner-accent" x="36" y="254" width="166" height="44" rx="5"/>
+  <text class="d-sub d-sub-2" x="50" y="281">Engineering guidelines</text>
+
+  <line class="d-line" x1="202" y1="168" x2="280" y2="168" marker-end="url(#cr-mk)"/>
+  <line class="d-line" x1="202" y1="222" x2="280" y2="222" marker-end="url(#cr-mk)"/>
+  <line class="d-line-accent" x1="202" y1="276" x2="280" y2="276" marker-end="url(#cr-mka)"/>
+
+  <!-- Reviewer -->
+  <rect class="d-node" x="284" y="30" width="210" height="280" rx="6"/>
+  <text class="d-label" x="300" y="54">GITHUB ACTIONS</text>
+  <rect class="d-inner d-inner-accent" x="294" y="118" width="190" height="104" rx="5"/>
+  <text class="d-title" x="308" y="162">AI reviewer</text>
+  <text class="d-sub" x="308" y="182">calls an LLM API</text>
+
+  <!-- Output -->
+  <line class="d-line" x1="494" y1="170" x2="576" y2="170" marker-end="url(#cr-mk)"/>
+  <text class="d-sub" x="535" y="162" text-anchor="middle">posts</text>
+
+  <rect class="d-node" x="580" y="138" width="196" height="64" rx="6"/>
+  <text class="d-title" x="596" y="165">Review comments</text>
+  <text class="d-sub" x="596" y="185">on the pull request</text>
+
+  <line class="d-line" x1="678" y1="202" x2="678" y2="242" marker-end="url(#cr-mk)"/>
+
+  <rect class="d-node" x="580" y="246" width="196" height="64" rx="6"/>
+  <text class="d-title" x="596" y="273">Engineers</text>
+  <text class="d-sub" x="596" y="293">review and discuss findings</text>
+</svg>

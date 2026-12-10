@@ -9,6 +9,7 @@
 //   approach   2–4 personal contributions, each { title, text }
 //   outcome    short narrative: what was achieved and why it mattered
 //   figures    diagrams; caption is optional
+//   period     optional; omitted from the page when unknown
 // Strings may contain trusted inline HTML.
 
 export const categories = [
@@ -54,12 +55,50 @@ export const projects = [
     ],
   },
   {
+    slug: 'redis-migration',
+    category: 'reliability',
+    title: 'Redis Cluster Migration',
+    summary:
+      'Migrated production Redis clusters without downtime using production workload replay, dual writes, and a runtime traffic switch.',
+    company: 'NAVER Corporation',
+    period: '2026',
+    technologies: ['Redis', 'Java', 'Spring Boot', 'Load Testing'],
+    outcomes: [
+      { value: '200K ops/s', label: 'Redis workload replayed for capacity validation' },
+      { value: 'Zero', label: 'downtime during the migration' },
+    ],
+    challenge:
+      'Replacing production Redis infrastructure required validating its capacity under real workloads while maintaining service availability. ' +
+      'Conventional load testing could not generate the required traffic volume, and the migration needed an immediate rollback mechanism.',
+    approach: [
+      {
+        title: 'Production workload replay',
+        text: 'Built batch-based replay tools that reproduced production Redis traffic at approximately 200K operations per second, beyond what the existing Locust-based load testing could generate.',
+      },
+      {
+        title: 'Dual writes',
+        text: 'Implemented dual writes to keep the old and new Redis clusters updated throughout the migration.',
+      },
+      {
+        title: 'Runtime read switch',
+        text: 'Implemented a runtime switch with old-only, dual-read, and new-only modes, enabling a controlled read cutover and immediate rollback without redeploying applications.',
+      },
+      {
+        title: 'Rollback and capacity revalidation',
+        text: 'When the new clusters could not handle the production read workload during the first cutover, read traffic was switched back to the old clusters immediately. The cutover was completed after hardware upgrades and renewed capacity validation.',
+      },
+    ],
+    outcome:
+      'Completed the Redis migration without service downtime. The runtime switch enabled an immediate rollback when the new infrastructure hit capacity limits, so the migration could be completed safely after hardware upgrades.',
+    figures: [{ diagram: 'redis-migration.svg', label: 'Migration mechanism' }],
+  },
+  {
     slug: 'kafka-resync',
     category: 'distributed',
     title: 'Kafka Resync Pipeline',
     summary: 'Designed a Kafka pipeline for large-scale product resynchronization without disrupting real-time updates.',
     company: 'NAVER Corporation',
-    period: '2025',
+    period: '2026',
     technologies: ['Kafka', 'Apache NiFi', 'MongoDB', 'Java', 'Spring Boot'],
     outcomes: [
       { value: '10K/s', label: 'combined real-time and resync events' },
@@ -85,6 +124,39 @@ export const projects = [
     outcome:
       'Schema-driven resyncs could run alongside real-time traffic, sustaining 10K combined events per second without increasing real-time processing lag.',
     figures: [{ diagram: 'kafka-resync.svg', label: 'Event flow' }],
+  },
+  {
+    slug: 'ai-code-review',
+    category: 'productivity',
+    title: 'AI-Powered Code Review',
+    summary: 'Built an automated AI code reviewer that applies team-specific engineering guidelines to pull requests.',
+    company: 'NAVER Corporation',
+    period: 'Dec 2024 – Mar 2025',
+    technologies: ['GitHub Actions', 'LLM APIs'],
+    outcomes: [
+      { value: '~40%', label: 'fewer human-authored review comments per PR' },
+      { value: '21 → 13', label: 'average human-authored review comments per PR' },
+    ],
+    challenge:
+      'A four-engineer team maintaining many production services faced a growing code review bottleneck. ' +
+      'Many team-specific engineering guidelines relied on human judgment and were difficult to enforce through conventional static checks.',
+    approach: [
+      {
+        title: 'Context-aware review',
+        text: 'Built a review pipeline that sends pull request diffs, relevant repository context, and team-specific engineering guidelines to an LLM.',
+      },
+      {
+        title: 'CI-integrated automation',
+        text: 'Integrated the reviewer into GitHub Actions, automatically posting findings as pull request comments within the team’s existing review workflow.',
+      },
+      {
+        title: 'Guideline-based review',
+        text: 'Extended automated review beyond static checks by applying written engineering guidelines to flag potential bugs, mistakes, and guideline violations.',
+      },
+    ],
+    outcome:
+      'Human-authored review comments per pull request decreased by about 40% after the tool was introduced, so engineers had fewer comments to write. Other teams subsequently adopted the same approach.',
+    figures: [{ diagram: 'ai-code-review.svg', label: 'Review workflow' }],
   },
   {
     slug: 'log-triage',
@@ -129,6 +201,9 @@ export const projects = [
     ],
   },
 ];
+
+// Projects previewed on Home, in this order.
+export const homeProjects = ['multi-region', 'kafka-resync', 'ai-code-review'];
 
 // Projects in sidebar order (category order first, then data order).
 export function orderedProjects() {
