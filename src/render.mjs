@@ -2,7 +2,7 @@
 // Every page uses the same app shell: persistent sidebar + inset main panel with a top bar.
 import { readFileSync } from 'node:fs';
 import { site, experience, education, naver, stack, architecture } from './site.mjs';
-import { categories, projects, orderedProjects, homeProjects } from './projects.mjs';
+import { categories, orderedProjects } from './projects.mjs';
 
 const diagramDir = new URL('./diagrams/', import.meta.url);
 const diagram = (file) => readFileSync(new URL(file, diagramDir), 'utf8').trim();
@@ -215,8 +215,7 @@ export function renderHome() {
 
   <section class="block" aria-labelledby="h-projects">
     <h2 class="block-title" id="h-projects">Projects</h2>
-    <div class="list">${projectRows(homeProjects.map((slug) => projects.find((p) => p.slug === slug)))}</div>
-    <a class="text-link" href="/projects/">View all ${icons.arrowRight}</a>
+    <div class="list">${projectRows(orderedProjects())}</div>
   </section>
 </div>`;
 

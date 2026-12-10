@@ -4,7 +4,7 @@ import { mkdirSync, writeFileSync, readdirSync, rmSync, existsSync } from 'node:
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderHome, renderProjectsIndex, renderProject, renderNotFound } from '../src/render.mjs';
-import { projects, categories, homeProjects } from '../src/projects.mjs';
+import { projects, categories } from '../src/projects.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -16,7 +16,6 @@ for (const p of projects) {
   if (!categories.some((c) => c.id === p.category)) throw new Error(`Unknown category "${p.category}" in ${p.slug}`);
   slugs.add(p.slug);
 }
-for (const slug of homeProjects) if (!slugs.has(slug)) throw new Error(`Unknown Home project: ${slug}`);
 
 const write = (rel, html) => {
   const file = join(root, rel);

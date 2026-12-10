@@ -190,9 +190,6 @@ export const projects = [
   },
 ];
 
-// Projects previewed on Home, in this order.
-export const homeProjects = ['multi-region', 'kafka-resync', 'ai-code-review'];
-
 // Projects in sidebar order (category order first, then data order).
 export function orderedProjects() {
   return categories.flatMap((c) => projects.filter((p) => p.category === c.id));

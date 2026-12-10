@@ -10,7 +10,7 @@ Live at <https://heeguk.github.io/>
 ```
 src/site.mjs          Home page content: profile, links, background, NAVER overview, scale, stack
 src/projects.mjs      Project categories and case studies (single source for sidebar + pages)
-src/diagrams/*.svg    Architecture diagrams, inlined at build time (styled by CSS, light + dark)
+src/diagrams/*.svg    Architecture diagrams, inlined at build time (styled by CSS)
 src/render.mjs        Page templates and components
 scripts/build.mjs     Writes the generated pages below
 assets/site.css       Design tokens and styles
@@ -42,7 +42,7 @@ GitHub Pages serves this repo from `main` / root. Build, then commit and push.
 
 ## Notes
 
-- Only external dependency is Google Fonts (Inter, JetBrains Mono).
-- Light and dark themes follow `prefers-color-scheme`.
+- Only external dependency is Google Fonts (Inter).
+- Dark theme only.
 - Architecture diagrams are simplified; proprietary names, configuration,
   and data are omitted.
