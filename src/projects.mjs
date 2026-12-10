@@ -116,7 +116,7 @@ export const projects = [
       },
     ],
     outcome:
-      'Sustained large-scale product resyncs alongside real-time updates, processing 10K combined events per second without increasing real-time processing lag.',
+      'Enabled large-scale product resyncs without disrupting real-time updates. The pipeline processed 10K combined events per second with no increase in real-time processing lag.',
     figures: [{ diagram: 'kafka-resync.svg', label: 'Event flow' }],
   },
   {
@@ -179,7 +179,7 @@ export const projects = [
         text: 'Published daily reports and created Jira tickets for critical findings.',
       },
     ],
-    outcome: 'Filtered recurring harmless warnings, allowing engineers to focus on new issues that required attention.',
+    outcome: 'Enabled engineers to start each day with a concise report of actionable production issues. Engineers no longer needed to spend time reviewing recurring harmless warnings.',
     figures: [
       {
         diagram: 'log-triage.svg',
