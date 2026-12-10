@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kafka Resync Pipeline · Heeguk Son</title>
-<meta name="description" content="Designed an event pipeline that handles large-scale product resyncs without delaying real-time product updates.">
+<meta name="description" content="Designed a Kafka pipeline for large-scale product resynchronization without disrupting real-time updates.">
 <meta name="author" content="Heeguk Son">
 <meta name="theme-color" content="#08090A">
 <link rel="canonical" href="https://heeguk.github.io/projects/kafka-resync/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://heeguk.github.io/projects/kafka-resync/">
 <meta property="og:title" content="Kafka Resync Pipeline · Heeguk Son">
-<meta property="og:description" content="Designed an event pipeline that handles large-scale product resyncs without delaying real-time product updates.">
+<meta property="og:description" content="Designed a Kafka pipeline for large-scale product resynchronization without disrupting real-time updates.">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,39 +59,38 @@
   </div>
     <main id="main" class="main">
 <div class="detail">
-  <article class="detail-body">
+  <header class="detail-head">
     <h1 class="title">Kafka Resync Pipeline</h1>
-    <p class="hero-text">Designed an event pipeline that handles large-scale product resyncs without delaying real-time product updates.</p>
-    <p class="meta-inline">NAVER Corporation · 2025 · Kafka, Apache NiFi, MongoDB, Java, Spring Boot</p>
-
-    <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">10K/s</dt><dd class="cell-text">combined real-time and resync events processed</dd></div><div class="cell"><dt class="stat-value">No added</dt><dd class="cell-text">real-time processing lag during resyncs</dd></div></dl>
-  </article>
-
-  <aside class="props" aria-label="Project details">
-    <div class="props-card">
-      <p class="props-title">Details</p>
-      <dl>
-        <div class="prop"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5V3.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v10M10 6.5h2a1 1 0 0 1 1 1v6M2 13.5h12M5.5 5h2M5.5 7.5h2M5.5 10h2"/></svg><dt>Company</dt><dd>NAVER Corporation</dd></div>
-        <div class="prop"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg><dt>Period</dt><dd>2025</dd></div>
-      </dl>
-      <div class="props-section">
-        <p class="props-label">Technologies</p>
-        <div class="props-chips"><span class="chip">Kafka</span><span class="chip">Apache NiFi</span><span class="chip">MongoDB</span><span class="chip">Java</span><span class="chip">Spring Boot</span></div>
-      </div>
+    <p class="hero-text">Designed a Kafka pipeline for large-scale product resynchronization without disrupting real-time updates.</p>
+    <div class="meta-row">
+      <span>NAVER Corporation</span><span class="meta-dot" aria-hidden="true">·</span><span>2025</span>
+      <span class="meta-chips"><span class="chip">Kafka</span><span class="chip">Apache NiFi</span><span class="chip">MongoDB</span><span class="chip">Java</span><span class="chip">Spring Boot</span></span>
     </div>
-  </aside>
+  </header>
 
   <div class="brief">
-    <section class="brief-row" aria-labelledby="problem"><h2 id="problem">Problem</h2><div class="brief-body"><p>Our consumer applications apply product updates from Kafka to MongoDB. Large-scale resyncs could overwhelm these consumers and delay real-time updates. Our timestamp-based processing could also reject valid resync events, because a resync does not change a product’s original modification timestamp.</p></div></section>
-    <section class="brief-row" aria-labelledby="design"><h2 id="design">Design</h2><div class="brief-body"><p>I proposed separate Kafka topics for real-time and resync events on the publishing side, so the resync publishing rate could be controlled independently. Apache NiFi merges both into a single topic partitioned by product ID, so events for each product are processed sequentially.</p><p>In the consumer, I implemented separate processing logic for each event type, using modification and resync timestamps to apply valid resyncs without overwriting newer product updates.</p></div></section>
-    <section class="brief-row" aria-labelledby="result"><h2 id="result">Result</h2><div class="brief-body"><p>Large-scale resyncs no longer competed with real-time updates: we processed 10K combined events per second with no increase in real-time processing lag.</p></div></section>
+    <section class="brief-row" aria-labelledby="challenge">
+      <h2 id="challenge">Challenge</h2>
+      <div class="brief-body"><p>Schema changes required bulk resynchronization of product data without disrupting real-time updates. Existing timestamp validation could also reject valid resync events because their original modification timestamps remained unchanged.</p></div>
+    </section>
+    <section class="brief-row" aria-labelledby="approach">
+      <h2 id="approach">Approach<span class="brief-note">My contributions</span></h2>
+      <dl class="brief-body approach"><div><dt>Independent rate control</dt><dd>Introduced separate publishing topics for real-time and resync events, so the resync publishing rate could be controlled independently.</dd></div><div><dt>Per-product ordering</dt><dd>Merged both streams through Apache NiFi into a single Kafka topic partitioned by product ID, preserving sequential processing for each product.</dd></div><div><dt>Timestamp-based processing</dt><dd>Implemented separate processing logic using modification and resync timestamps, applying valid resyncs without overwriting newer product data.</dd></div></dl>
+    </section>
+    <section class="brief-row" aria-labelledby="outcome">
+      <h2 id="outcome">Outcome</h2>
+      <div class="brief-body">
+        <p>Schema-driven resyncs could run alongside real-time traffic, sustaining 10K combined events per second without increasing real-time processing lag.</p>
+        <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">10K/s</dt><dd class="cell-text">combined real-time and resync events</dd></div><div class="cell"><dt class="stat-value">No increase</dt><dd class="cell-text">in real-time processing lag during resyncs</dd></div></dl>
+      </div>
+    </section>
   </div>
 
-  <section class="figures" aria-label="Architecture"><figure class="figure">
+  <section class="figures" aria-label="Diagrams"><figure class="figure">
   <figcaption class="figure-label">Event flow</figcaption>
   <div class="plate"><svg viewBox="0 0 970 256" role="img" aria-labelledby="kr-t kr-d" xmlns="http://www.w3.org/2000/svg">
   <title id="kr-t">Real-time and resync event flow</title>
-  <desc id="kr-d">A real-time topic and a resync topic, whose publishing rate is controlled independently, are merged by Apache NiFi into a single Kafka topic partitioned by product ID. One consumer application reads it, applying real-time events with modification-timestamp logic and resync events with resync-timestamp logic, and writes to MongoDB.</desc>
+  <desc id="kr-d">A real-time topic and a resync topic, whose publishing rate is controlled independently, are merged by Apache NiFi into a single Kafka topic partitioned by product ID. One consumer application reads it, applying real-time events by modification timestamp and resync events by modification timestamp, then resync timestamp when modification timestamps are equal, and writes to MongoDB.</desc>
   <defs>
     <marker id="kr-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
     <marker id="kr-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
@@ -126,7 +125,7 @@
   <line class="d-line" x1="576" y1="133" x2="612" y2="133" marker-end="url(#kr-mk)"/>
 
   <!-- Consumer -->
-  <rect class="d-node" x="616" y="40" width="196" height="186" rx="6"/>
+  <rect class="d-node" x="616" y="40" width="196" height="202" rx="6"/>
   <text class="d-title" x="632" y="67">Consumer application</text>
   <text class="d-sub" x="632" y="87">in order, per product</text>
 
@@ -134,9 +133,10 @@
   <text class="d-title d-title-sm" x="646" y="124">Real-time logic</text>
   <text class="d-sub" x="646" y="142">modification timestamp</text>
 
-  <rect class="d-inner d-inner-accent" x="632" y="162" width="164" height="48" rx="5"/>
+  <rect class="d-inner d-inner-accent" x="632" y="162" width="164" height="64" rx="5"/>
   <text class="d-title d-title-sm" x="646" y="182">Resync logic</text>
-  <text class="d-sub" x="646" y="200">resync timestamp</text>
+  <text class="d-sub" x="646" y="200">modification timestamp</text>
+  <text class="d-sub" x="646" y="216">+ resync timestamp</text>
 
   <line class="d-line" x1="812" y1="133" x2="846" y2="133" marker-end="url(#kr-mk)"/>
 
@@ -145,7 +145,7 @@
   <text class="d-title" x="866" y="138">MongoDB</text>
 </svg></div>
   <p class="scroll-hint" aria-hidden="true">Scroll sideways to see the full diagram.</p>
-  <p class="figure-caption">One consumer application reads the merged topic. Because the topic is partitioned by product ID, events for a product are applied in order, by the logic that matches their type.</p>
+  
 </figure></section>
 
   <a class="next-card" href="/projects/log-triage/"><span class="next-label">Next project</span><span class="next-title">AI-Powered Log Triage <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>

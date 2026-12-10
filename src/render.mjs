@@ -264,7 +264,6 @@ export function renderProject(p) {
   const prev = list[i - 1];
   const next = list[i + 1];
   const cat = catOf(p);
-  const prose = (paras) => paras.map((t) => `<p>${t}</p>`).join('');
 
   const stepper = `<span class="stepper">
     <span class="stepper-count">${i + 1} / ${list.length}</span>
@@ -273,37 +272,38 @@ export function renderProject(p) {
   </span>`;
 
   const content = `<div class="detail">
-  <article class="detail-body">
+  <header class="detail-head">
     <h1 class="title">${esc(p.title)}</h1>
     <p class="hero-text">${p.summary}</p>
-    <p class="meta-inline">${esc(p.company)} · ${esc(p.period)} · ${p.technologies.map(esc).join(', ')}</p>
-
-    <dl class="cells cells-auto outcomes">${p.outcomes
-      .map((o) => `<div class="cell"><dt class="stat-value">${esc(o.value)}</dt><dd class="cell-text">${esc(o.label)}</dd></div>`)
-      .join('')}</dl>
-  </article>
-
-  <aside class="props" aria-label="Project details">
-    <div class="props-card">
-      <p class="props-title">Details</p>
-      <dl>
-        <div class="prop">${icons.building}<dt>Company</dt><dd>${esc(p.company)}</dd></div>
-        <div class="prop">${icons.calendar}<dt>Period</dt><dd>${esc(p.period)}</dd></div>
-      </dl>
-      <div class="props-section">
-        <p class="props-label">Technologies</p>
-        <div class="props-chips">${p.technologies.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
-      </div>
+    <div class="meta-row">
+      <span>${esc(p.company)}</span><span class="meta-dot" aria-hidden="true">·</span><span>${esc(p.period)}</span>
+      <span class="meta-chips">${p.technologies.map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</span>
     </div>
-  </aside>
+  </header>
 
   <div class="brief">
-    <section class="brief-row" aria-labelledby="problem"><h2 id="problem">Problem</h2><div class="brief-body">${prose(p.problem)}</div></section>
-    <section class="brief-row" aria-labelledby="design"><h2 id="design">Design</h2><div class="brief-body">${prose(p.design)}</div></section>
-    <section class="brief-row" aria-labelledby="result"><h2 id="result">Result</h2><div class="brief-body">${prose(p.result)}</div></section>
+    <section class="brief-row" aria-labelledby="challenge">
+      <h2 id="challenge">Challenge</h2>
+      <div class="brief-body"><p>${p.challenge}</p></div>
+    </section>
+    <section class="brief-row" aria-labelledby="approach">
+      <h2 id="approach">Approach<span class="brief-note">My contributions</span></h2>
+      <dl class="brief-body approach">${p.approach
+        .map((a) => `<div><dt>${esc(a.title)}</dt><dd>${a.text}</dd></div>`)
+        .join('')}</dl>
+    </section>
+    <section class="brief-row" aria-labelledby="outcome">
+      <h2 id="outcome">Outcome</h2>
+      <div class="brief-body">
+        <p>${p.outcome}</p>
+        <dl class="cells cells-auto outcomes">${p.outcomes
+          .map((o) => `<div class="cell"><dt class="stat-value">${esc(o.value)}</dt><dd class="cell-text">${esc(o.label)}</dd></div>`)
+          .join('')}</dl>
+      </div>
+    </section>
   </div>
 
-  ${p.figures?.length ? `<section class="figures" aria-label="Architecture">${p.figures.map(figure).join('')}</section>` : ''}
+  ${p.figures?.length ? `<section class="figures" aria-label="Diagrams">${p.figures.map(figure).join('')}</section>` : ''}
 
   ${next ? `<a class="next-card" href="${projectUrl(next)}"><span class="next-label">Next project</span><span class="next-title">${esc(next.title)} ${icons.arrowRight}</span></a>` : ''}
 </div>`;

@@ -59,39 +59,38 @@
   </div>
     <main id="main" class="main">
 <div class="detail">
-  <article class="detail-body">
+  <header class="detail-head">
     <h1 class="title">AI-Powered Log Triage</h1>
     <p class="hero-text">Built an AI agent that automates daily production log analysis across more than ten services.</p>
-    <p class="meta-inline">NAVER Corporation · 2026 · Claude Code, GitHub Actions, Jira</p>
-
-    <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">10+</dt><dd class="cell-text">services analyzed</dd></div><div class="cell"><dt class="stat-value">Daily</dt><dd class="cell-text">automated analysis and report</dd></div><div class="cell"><dt class="stat-value">Jira</dt><dd class="cell-text">tickets created automatically for critical findings</dd></div></dl>
-  </article>
-
-  <aside class="props" aria-label="Project details">
-    <div class="props-card">
-      <p class="props-title">Details</p>
-      <dl>
-        <div class="prop"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5V3.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v10M10 6.5h2a1 1 0 0 1 1 1v6M2 13.5h12M5.5 5h2M5.5 7.5h2M5.5 10h2"/></svg><dt>Company</dt><dd>NAVER Corporation</dd></div>
-        <div class="prop"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg><dt>Period</dt><dd>2026</dd></div>
-      </dl>
-      <div class="props-section">
-        <p class="props-label">Technologies</p>
-        <div class="props-chips"><span class="chip">Claude Code</span><span class="chip">GitHub Actions</span><span class="chip">Jira</span></div>
-      </div>
+    <div class="meta-row">
+      <span>NAVER Corporation</span><span class="meta-dot" aria-hidden="true">·</span><span>2026</span>
+      <span class="meta-chips"><span class="chip">Claude Code</span><span class="chip">GitHub Actions</span><span class="chip">Jira</span></span>
     </div>
-  </aside>
+  </header>
 
   <div class="brief">
-    <section class="brief-row" aria-labelledby="problem"><h2 id="problem">Problem</h2><div class="brief-body"><p>Our services produced more warning logs than the team could review manually. Important production issues were hard to spot among recurring warnings that were already known to be harmless.</p></div></section>
-    <section class="brief-row" aria-labelledby="design"><h2 id="design">Design</h2><div class="brief-body"><p>I built a Claude Code agent that runs daily through GitHub Actions. It analyzes production logs using a version-controlled knowledge base, publishes a report, and automatically creates Jira tickets for critical findings.</p><p>Engineers update the knowledge base through pull requests based on their previous decisions and feedback, so the triage criteria change only through team review.</p></div></section>
-    <section class="brief-row" aria-labelledby="result"><h2 id="result">Result</h2><div class="brief-body"><p>The team could filter out recurring harmless warnings and focus on new issues that required attention.</p></div></section>
+    <section class="brief-row" aria-labelledby="challenge">
+      <h2 id="challenge">Challenge</h2>
+      <div class="brief-body"><p>High volumes of recurring warnings made it difficult to identify actionable production issues through manual log reviews.</p></div>
+    </section>
+    <section class="brief-row" aria-labelledby="approach">
+      <h2 id="approach">Approach<span class="brief-note">My contributions</span></h2>
+      <dl class="brief-body approach"><div><dt>Scheduled agent execution</dt><dd>Automated daily log collection and analysis using Claude Code, custom skills, and GitHub Actions.</dd></div><div><dt>Persistent operational knowledge</dt><dd>Built a version-controlled knowledge base of the team’s previous triage decisions.</dd></div><div><dt>Human-reviewed feedback loop</dt><dd>Enabled engineers to refine triage criteria through pull requests, assisted by a dedicated Claude Code skill.</dd></div><div><dt>Automated escalation</dt><dd>Published daily reports and created Jira tickets for critical findings.</dd></div></dl>
+    </section>
+    <section class="brief-row" aria-labelledby="outcome">
+      <h2 id="outcome">Outcome</h2>
+      <div class="brief-body">
+        <p>Filtered recurring harmless warnings, allowing engineers to focus on new issues that required attention.</p>
+        <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">10+</dt><dd class="cell-text">services analyzed</dd></div><div class="cell"><dt class="stat-value">Daily</dt><dd class="cell-text">automated analysis and report</dd></div><div class="cell"><dt class="stat-value">Jira</dt><dd class="cell-text">tickets created automatically for critical findings</dd></div></dl>
+      </div>
+    </section>
   </div>
 
-  <section class="figures" aria-label="Architecture"><figure class="figure">
+  <section class="figures" aria-label="Diagrams"><figure class="figure">
   <figcaption class="figure-label">Daily workflow</figcaption>
   <div class="plate"><svg viewBox="0 0 836 360" role="img" aria-labelledby="lt-t lt-d" xmlns="http://www.w3.org/2000/svg">
   <title id="lt-t">Daily log triage workflow</title>
-  <desc id="lt-d">A scheduled GitHub Actions workflow runs a Claude Code agent daily on a GitHub Actions runner. The agent reads production logs from more than ten services and uses a version-controlled knowledge base. It publishes a daily report and creates Jira tickets for critical findings. Engineers review the results and update the knowledge base through reviewed pull requests. The agent does not modify the knowledge base.</desc>
+  <desc id="lt-d">A scheduled GitHub Actions workflow runs a Claude Code agent daily on a GitHub Actions runner. The agent reads production logs from more than ten services and uses a version-controlled knowledge base. It publishes a daily report and creates Jira tickets for critical findings. Engineers review the results and, assisted by a separate Claude Code skill, update the knowledge base through reviewed pull requests.</desc>
   <defs>
     <marker id="lt-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
     <marker id="lt-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
@@ -125,7 +124,7 @@
   <text class="d-sub" x="300" y="314">past team decisions</text>
 
   <line class="d-line-accent" x1="389" y1="250" x2="389" y2="198" marker-end="url(#lt-mka)"/>
-  <text class="d-accent-text" x="399" y="228">read only</text>
+  <text class="d-accent-text" x="399" y="228">reads</text>
 
   <!-- Outputs -->
   <line class="d-line" x1="494" y1="62" x2="580" y2="62" marker-end="url(#lt-mk)"/>
@@ -144,8 +143,9 @@
   <path class="d-line-accent" d="M 774 162 L 806 162"/>
 
   <rect class="d-node" x="584" y="250" width="190" height="76" rx="6"/>
-  <text class="d-title" x="600" y="280">Engineers</text>
-  <text class="d-sub" x="600" y="300">review findings</text>
+  <text class="d-title" x="600" y="274">Engineers</text>
+  <rect class="d-inner d-inner-accent" x="598" y="286" width="162" height="28" rx="5"/>
+  <text class="d-sub d-sub-2" x="610" y="305">with a Claude Code skill</text>
 
   <line class="d-line-accent" x1="584" y1="288" x2="500" y2="288" marker-end="url(#lt-mka)"/>
   <text class="d-accent-text" x="539" y="274" text-anchor="middle">pull request</text>
@@ -156,7 +156,7 @@
   <text class="d-sub" x="60" y="350">Feedback loop</text>
 </svg></div>
   <p class="scroll-hint" aria-hidden="true">Scroll sideways to see the full diagram.</p>
-  <p class="figure-caption">The agent reads the knowledge base but never edits it. Engineers change it through reviewed pull requests.</p>
+  <p class="figure-caption">Knowledge base updates require engineer-reviewed pull requests.</p>
 </figure></section>
 
   

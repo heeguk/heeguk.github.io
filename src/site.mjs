@@ -28,11 +28,10 @@ export const education = [
 
 export const naver = {
   intro:
-    'I worked on NAVER’s e-commerce platform as a backend engineer on the Store Display Team. ' +
-    'My team was responsible for building and operating backend systems for product detail pages and online storefronts.',
+    'Built and operated backend systems for NAVER Shopping’s product detail pages and online storefronts as part of the Store Display Team.',
   responsibilities: [
-    { title: 'Product Detail APIs', text: 'Serving product and seller information to customers at scale.' },
-    { title: 'Store Layout APIs', text: 'Enabling sellers to customize the layout and configuration of their online storefronts.' },
+    { title: 'Product Detail APIs', text: 'Serving product and seller data at scale.' },
+    { title: 'Store Layout APIs', text: 'Supporting customizable storefront layouts and settings.' },
   ],
   scale: { title: 'Scale', value: '100K', unit: 'RPS', label: 'Across all team-owned APIs' },
 };

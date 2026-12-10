@@ -1,6 +1,6 @@
 <svg viewBox="0 0 970 256" role="img" aria-labelledby="kr-t kr-d" xmlns="http://www.w3.org/2000/svg">
   <title id="kr-t">Real-time and resync event flow</title>
-  <desc id="kr-d">A real-time topic and a resync topic, whose publishing rate is controlled independently, are merged by Apache NiFi into a single Kafka topic partitioned by product ID. One consumer application reads it, applying real-time events with modification-timestamp logic and resync events with resync-timestamp logic, and writes to MongoDB.</desc>
+  <desc id="kr-d">A real-time topic and a resync topic, whose publishing rate is controlled independently, are merged by Apache NiFi into a single Kafka topic partitioned by product ID. One consumer application reads it, applying real-time events by modification timestamp and resync events by modification timestamp, then resync timestamp when modification timestamps are equal, and writes to MongoDB.</desc>
   <defs>
     <marker id="kr-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
     <marker id="kr-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
@@ -35,7 +35,7 @@
   <line class="d-line" x1="576" y1="133" x2="612" y2="133" marker-end="url(#kr-mk)"/>
 
   <!-- Consumer -->
-  <rect class="d-node" x="616" y="40" width="196" height="186" rx="6"/>
+  <rect class="d-node" x="616" y="40" width="196" height="202" rx="6"/>
   <text class="d-title" x="632" y="67">Consumer application</text>
   <text class="d-sub" x="632" y="87">in order, per product</text>
 
@@ -43,9 +43,10 @@
   <text class="d-title d-title-sm" x="646" y="124">Real-time logic</text>
   <text class="d-sub" x="646" y="142">modification timestamp</text>
 
-  <rect class="d-inner d-inner-accent" x="632" y="162" width="164" height="48" rx="5"/>
+  <rect class="d-inner d-inner-accent" x="632" y="162" width="164" height="64" rx="5"/>
   <text class="d-title d-title-sm" x="646" y="182">Resync logic</text>
-  <text class="d-sub" x="646" y="200">resync timestamp</text>
+  <text class="d-sub" x="646" y="200">modification timestamp</text>
+  <text class="d-sub" x="646" y="216">+ resync timestamp</text>
 
   <line class="d-line" x1="812" y1="133" x2="846" y2="133" marker-end="url(#kr-mk)"/>
 

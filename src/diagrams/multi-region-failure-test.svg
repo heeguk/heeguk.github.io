@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1020 250" role="img" aria-labelledby="mrf-t mrf-d" xmlns="http://www.w3.org/2000/svg">
-  <title id="mrf-t">Failure test with two of three clusters removed</title>
-  <desc id="mrf-d">Failure test: clusters 1 and 2 removed; all API traffic converges on cluster 3, which sustained about 100 thousand API requests per second.</desc>
+  <title id="mrf-t">Failure test with two of three clusters unavailable</title>
+  <desc id="mrf-d">Failure test: clusters 1 and 2 unavailable; all API traffic is routed to the API servers in cluster 3, which served about 100 thousand API requests per second.</desc>
   <defs>
     <marker id="mrf-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
   </defs>
@@ -11,25 +11,25 @@
   <g class="d-dim">
     <rect class="d-node" x="24" y="116" width="310" height="80" rx="6"/>
     <text class="d-title" x="42" y="143">Cluster 1</text>
-    <text class="d-sub" x="42" y="166">app · Redis · Kafka · Elasticsearch</text>
+    <text class="d-sub" x="42" y="166">API servers</text>
   </g>
   <line class="d-line-danger" x1="270" y1="134" x2="314" y2="178"/>
   <line class="d-line-danger" x1="314" y1="134" x2="270" y2="178"/>
-  <text class="d-danger-text" x="24" y="222">removed</text>
+  <text class="d-danger-text" x="24" y="222">unavailable</text>
 
   <line class="d-line-danger" x1="510" y1="60" x2="510" y2="110"/>
   <g class="d-dim">
     <rect class="d-node" x="355" y="116" width="310" height="80" rx="6"/>
     <text class="d-title" x="373" y="143">Cluster 2</text>
-    <text class="d-sub" x="373" y="166">app · Redis · Kafka · Elasticsearch</text>
+    <text class="d-sub" x="373" y="166">API servers</text>
   </g>
   <line class="d-line-danger" x1="601" y1="134" x2="645" y2="178"/>
   <line class="d-line-danger" x1="645" y1="134" x2="601" y2="178"/>
-  <text class="d-danger-text" x="355" y="222">removed</text>
+  <text class="d-danger-text" x="355" y="222">unavailable</text>
 
   <line class="d-line-accent d-line-thick" x1="841" y1="60" x2="841" y2="110" marker-end="url(#mrf-mka)"/>
   <rect class="d-node-accent" x="686" y="116" width="310" height="80" rx="6"/>
   <text class="d-title" x="704" y="143">Cluster 3</text>
-  <text class="d-sub" x="704" y="166">app · Redis · Kafka · Elasticsearch</text>
-  <text class="d-accent-text d-accent-strong" x="686" y="224">sustained ~100K API RPS</text>
+  <text class="d-sub" x="704" y="166">API servers</text>
+  <text class="d-accent-text d-accent-strong" x="686" y="224">~100K API RPS served</text>
 </svg>
