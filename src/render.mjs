@@ -11,7 +11,8 @@ const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const projectUrl = (p) => `/projects/${p.slug}/`;
-const extAttrs = (l) => (l.external ? ' target="_blank" rel="noopener noreferrer"' : '');
+const extAttrs = (l) =>
+  (l.external ? ' target="_blank" rel="noopener noreferrer"' : '') + (l.download ? ` download="${esc(l.download)}"` : '');
 const catOf = (p) => categories.find((c) => c.id === p.category);
 
 // ---------- icons (16px, stroke) ----------
@@ -30,6 +31,7 @@ const icons = {
   menu: icon('<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>'),
   chevronUp: icon('<path d="m4.5 10 3.5-3.5 3.5 3.5"/>'),
   chevronDown: icon('<path d="m4.5 6 3.5 3.5L11.5 6"/>'),
+  Resume: icon('<path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3M8 7.5v4M6.3 9.8 8 11.5l1.7-1.7"/>'),
   external: icon('<path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/>'),
 };
 

@@ -13,6 +13,7 @@ export const site = {
   links: [
     { label: 'Email', text: 'heeguk.son@wisc.edu', href: 'mailto:heeguk.son@wisc.edu' },
     { label: 'LinkedIn', text: 'linkedin.com/in/heeguk-son', href: 'https://www.linkedin.com/in/heeguk-son', external: true },
+    { label: 'Resume', text: 'Resume (PDF)', href: '/assets/heeguk_son_resume.pdf', download: 'heeguk_son_resume.pdf' },
   ],
 };
 
@@ -22,7 +23,7 @@ export const experience = [
 ];
 
 export const education = [
-  { org: 'University of Wisconsin–Madison', role: 'M.S. in Computer Sciences', dates: 'Sep 2026 – Present' },
+  { org: 'University of Wisconsin–Madison', role: 'M.S. in Computer Sciences', dates: 'Sep 2026 – May 2028' },
   { org: 'Yonsei University', role: 'B.S. in Computer Science', dates: 'Mar 2014 – Feb 2020' },
 ];
 
