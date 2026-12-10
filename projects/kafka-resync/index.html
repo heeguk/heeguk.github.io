@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kafka Resync Pipeline · Heeguk Son</title>
+<meta name="description" content="Designed an event pipeline that handles large-scale product resyncs without delaying real-time product updates.">
+<meta name="author" content="Heeguk Son">
+<meta name="theme-color" content="#08090A">
+<link rel="canonical" href="https://heeguk.github.io/projects/kafka-resync/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://heeguk.github.io/projects/kafka-resync/">
+<meta property="og:title" content="Kafka Resync Pipeline · Heeguk Son">
+<meta property="og:description" content="Designed an event pipeline that handles large-scale product resyncs without delaying real-time product updates.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+    <a class="profile" href="/">
+      <span class="monogram" aria-hidden="true">HS</span>
+      <span class="profile-text"><span class="profile-name">Heeguk Son</span><span class="profile-role">Backend Software Engineer</span></span>
+    </a>
+    <nav class="sidebar-nav" aria-label="Primary">
+      <div class="nav-group">
+        <a class="nav-item" href="/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7 8 2.5 13.5 7v6a.5.5 0 0 1-.5.5h-3v-4h-4v4H3a.5.5 0 0 1-.5-.5z"/></svg><span>Home</span></a>
+      </div>
+      <div class="nav-section" role="group" aria-labelledby="nav-projects">
+        <p class="nav-section-title" id="nav-projects">Projects</p>
+        <div class="nav-group">
+        <p class="nav-heading">Infrastructure &amp; Reliability</p>
+        <a class="nav-item" href="/projects/multi-region/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Multi-Region Migration</span></a>
+      </div><div class="nav-group">
+        <p class="nav-heading">Distributed Systems</p>
+        <a class="nav-item is-active" href="/projects/kafka-resync/" aria-current="page"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>Kafka Resync Pipeline</span></a>
+      </div><div class="nav-group">
+        <p class="nav-heading">Engineering Productivity</p>
+        <a class="nav-item" href="/projects/log-triage/"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg><span>AI-Powered Log Triage</span></a>
+      </div>
+      </div>
+    </nav>
+    <div class="sidebar-foot"><a class="nav-item nav-item-muted" href="mailto:heeguk.son@wisc.edu"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg><span>Email</span></a><a class="nav-item nav-item-muted" href="https://www.linkedin.com/in/heeguk-son" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5.5 7v4M5.5 5v.01M8 11V7m0 1.8c0-1 .7-1.8 1.7-1.8s1.3.7 1.3 1.6V11"/></svg><span>LinkedIn</span><span class="nav-ext"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/></svg></span></a></div>
+  </aside>
+  <div class="scrim" hidden></div>
+  <div class="panel">
+    <div class="topbar">
+    <button class="menu-btn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Open navigation"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/projects/">Projects</a><span class="crumb-sep" aria-hidden="true">›</span><a href="/projects/">Distributed Systems</a><span class="crumb-sep" aria-hidden="true">›</span><span class="crumb-current" aria-current="page">Kafka Resync Pipeline</span></nav>
+    <div class="topbar-right"><span class="stepper">
+    <span class="stepper-count">2 / 3</span>
+    <a class="icon-btn" href="/projects/multi-region/" aria-label="Previous project: Multi-Region Migration"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10 3.5-3.5 3.5 3.5"/></svg></a>
+    <a class="icon-btn" href="/projects/log-triage/" aria-label="Next project: AI-Powered Log Triage"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6 3.5 3.5L11.5 6"/></svg></a>
+  </span></div>
+  </div>
+    <main id="main" class="main">
+<div class="detail">
+  <article class="detail-body">
+    <h1 class="title">Kafka Resync Pipeline</h1>
+    <p class="hero-text">Designed an event pipeline that handles large-scale product resyncs without delaying real-time product updates.</p>
+    <p class="meta-inline">NAVER Corporation · 2025 · Kafka, Apache NiFi, MongoDB, Java, Spring Boot</p>
+
+    <dl class="cells cells-auto outcomes"><div class="cell"><dt class="stat-value">10K/s</dt><dd class="cell-text">combined real-time and resync events processed</dd></div><div class="cell"><dt class="stat-value">No added</dt><dd class="cell-text">real-time processing lag during resyncs</dd></div></dl>
+  </article>
+
+  <aside class="props" aria-label="Project details">
+    <div class="props-card">
+      <p class="props-title">Details</p>
+      <dl>
+        <div class="prop"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5V3.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v10M10 6.5h2a1 1 0 0 1 1 1v6M2 13.5h12M5.5 5h2M5.5 7.5h2M5.5 10h2"/></svg><dt>Company</dt><dd>NAVER Corporation</dd></div>
+        <div class="prop"><svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/></svg><dt>Period</dt><dd>2025</dd></div>
+      </dl>
+      <div class="props-section">
+        <p class="props-label">Technologies</p>
+        <div class="props-chips"><span class="chip">Kafka</span><span class="chip">Apache NiFi</span><span class="chip">MongoDB</span><span class="chip">Java</span><span class="chip">Spring Boot</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="brief">
+    <section class="brief-row" aria-labelledby="problem"><h2 id="problem">Problem</h2><div class="brief-body"><p>Our consumer applications apply product updates from Kafka to MongoDB. Large-scale resyncs could overwhelm these consumers and delay real-time updates. Our timestamp-based processing could also reject valid resync events, because a resync does not change a product’s original modification timestamp.</p></div></section>
+    <section class="brief-row" aria-labelledby="design"><h2 id="design">Design</h2><div class="brief-body"><p>I proposed separate Kafka topics for real-time and resync events on the publishing side, so the resync publishing rate could be controlled independently. Apache NiFi merges both into a single topic partitioned by product ID, so events for each product are processed sequentially.</p><p>In the consumer, I implemented separate processing logic for each event type, using modification and resync timestamps to apply valid resyncs without overwriting newer product updates.</p></div></section>
+    <section class="brief-row" aria-labelledby="result"><h2 id="result">Result</h2><div class="brief-body"><p>Large-scale resyncs no longer competed with real-time updates: we processed 10K combined events per second with no increase in real-time processing lag.</p></div></section>
+  </div>
+
+  <section class="figures" aria-label="Architecture"><figure class="figure">
+  <figcaption class="figure-label">Event flow</figcaption>
+  <div class="plate"><svg viewBox="0 0 970 256" role="img" aria-labelledby="kr-t kr-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="kr-t">Real-time and resync event flow</title>
+  <desc id="kr-d">A real-time topic and a resync topic, whose publishing rate is controlled independently, are merged by Apache NiFi into a single Kafka topic partitioned by product ID. One consumer application reads it, applying real-time events with modification-timestamp logic and resync events with resync-timestamp logic, and writes to MongoDB.</desc>
+  <defs>
+    <marker id="kr-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="kr-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
+  </defs>
+
+  <!-- Source topics -->
+  <rect class="d-node" x="24" y="46" width="176" height="64" rx="6"/>
+  <text class="d-title" x="40" y="73">Real-time topic</text>
+  <text class="d-sub" x="40" y="93">product updates</text>
+
+  <rect class="d-node-accent" x="24" y="156" width="176" height="64" rx="6"/>
+  <text class="d-title" x="40" y="183">Resync topic</text>
+  <text class="d-sub" x="40" y="203">product resyncs</text>
+  <text class="d-accent-text" x="24" y="244">publishing rate controlled independently</text>
+
+  <path class="d-line" d="M 200 78 L 216 78 L 216 118 L 232 118" marker-end="url(#kr-mk)"/>
+  <path class="d-line-accent" d="M 200 188 L 216 188 L 216 148 L 232 148" marker-end="url(#kr-mka)"/>
+
+  <!-- NiFi -->
+  <rect class="d-node" x="236" y="92" width="120" height="82" rx="6"/>
+  <text class="d-title" x="252" y="127">Apache NiFi</text>
+  <text class="d-sub" x="252" y="147">merges streams</text>
+
+  <line class="d-line" x1="356" y1="133" x2="392" y2="133" marker-end="url(#kr-mk)"/>
+
+  <!-- Merged topic -->
+  <rect class="d-node" x="396" y="92" width="180" height="82" rx="6"/>
+  <text class="d-title" x="412" y="119">Merged topic</text>
+  <text class="d-sub" x="412" y="139">single Kafka topic</text>
+  <text class="d-accent-text" x="412" y="159">partition key: product ID</text>
+
+  <line class="d-line" x1="576" y1="133" x2="612" y2="133" marker-end="url(#kr-mk)"/>
+
+  <!-- Consumer -->
+  <rect class="d-node" x="616" y="40" width="196" height="186" rx="6"/>
+  <text class="d-title" x="632" y="67">Consumer application</text>
+  <text class="d-sub" x="632" y="87">in order, per product</text>
+
+  <rect class="d-inner" x="632" y="104" width="164" height="48" rx="5"/>
+  <text class="d-title d-title-sm" x="646" y="124">Real-time logic</text>
+  <text class="d-sub" x="646" y="142">modification timestamp</text>
+
+  <rect class="d-inner d-inner-accent" x="632" y="162" width="164" height="48" rx="5"/>
+  <text class="d-title d-title-sm" x="646" y="182">Resync logic</text>
+  <text class="d-sub" x="646" y="200">resync timestamp</text>
+
+  <line class="d-line" x1="812" y1="133" x2="846" y2="133" marker-end="url(#kr-mk)"/>
+
+  <!-- MongoDB -->
+  <rect class="d-node" x="850" y="100" width="100" height="66" rx="6"/>
+  <text class="d-title" x="866" y="138">MongoDB</text>
+</svg></div>
+  <p class="scroll-hint" aria-hidden="true">Scroll sideways to see the full diagram.</p>
+  <p class="figure-caption">One consumer application reads the merged topic. Because the topic is partitioned by product ID, events for a product are applied in order, by the logic that matches their type.</p>
+</figure></section>
+
+  <a class="next-card" href="/projects/log-triage/"><span class="next-label">Next project</span><span class="next-title">AI-Powered Log Triage <svg class="icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+</div>
+    </main>
+    <footer class="panel-foot">© 2026 Heeguk Son</footer>
+  </div>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

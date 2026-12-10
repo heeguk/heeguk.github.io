@@ -1,0 +1,76 @@
+<svg viewBox="0 0 944 448" role="img" aria-labelledby="arch-t arch-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="arch-t">Simplified backend architecture at NAVER</title>
+  <desc id="arch-d">Event ingestion: product and seller teams publish to Kafka; consumer applications on Kubernetes read Kafka, save data to MongoDB and Elasticsearch, and evict Redis cache entries. API serving: the frontend sends requests to API servers on Kubernetes, which contain Caffeine as an in-process cache and read from MongoDB, Redis, and Elasticsearch.</desc>
+  <defs>
+    <marker id="arch-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="arch-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
+  </defs>
+
+  <!-- Event ingestion -->
+  <text class="d-label d-label-accent" x="24" y="30">EVENT INGESTION</text>
+
+  <rect class="d-node" x="24" y="44" width="180" height="64" rx="6"/>
+  <text class="d-title" x="36" y="71">Product &amp; Seller Teams</text>
+  <text class="d-sub" x="36" y="91">upstream data owners</text>
+
+  <line class="d-line-accent" x1="204" y1="76" x2="232" y2="76" marker-end="url(#arch-mka)"/>
+
+  <rect class="d-node" x="236" y="44" width="168" height="64" rx="6"/>
+  <text class="d-title" x="250" y="71">Kafka</text>
+  <text class="d-sub" x="250" y="91">product &amp; seller events</text>
+
+  <line class="d-line-accent" x1="404" y1="76" x2="436" y2="76" marker-end="url(#arch-mka)"/>
+
+  <rect class="d-node" x="440" y="44" width="480" height="64" rx="6"/>
+  <text class="d-title" x="456" y="71">Consumer Applications</text>
+  <text class="d-sub" x="456" y="91">Java · Spring Boot · Kubernetes</text>
+
+  <!-- Consumer writes -->
+  <line class="d-line-accent" x1="516" y1="108" x2="516" y2="170" marker-end="url(#arch-mka)"/>
+  <text class="d-accent-text" x="524" y="145">save</text>
+  <line class="d-line-accent" x1="680" y1="108" x2="680" y2="170" marker-end="url(#arch-mka)"/>
+  <text class="d-accent-text" x="688" y="145">evict</text>
+  <line class="d-line-accent" x1="844" y1="108" x2="844" y2="170" marker-end="url(#arch-mka)"/>
+  <text class="d-accent-text" x="852" y="145">save</text>
+
+  <!-- Data stores -->
+  <rect class="d-node" x="440" y="174" width="152" height="64" rx="6"/>
+  <text class="d-title" x="454" y="201">MongoDB</text>
+  <text class="d-sub" x="454" y="221">product &amp; seller data</text>
+
+  <rect class="d-node" x="604" y="174" width="152" height="64" rx="6"/>
+  <text class="d-title" x="618" y="201">Redis</text>
+  <text class="d-sub" x="618" y="221">cache layer</text>
+
+  <rect class="d-node" x="768" y="174" width="152" height="64" rx="6"/>
+  <text class="d-title" x="782" y="201">Elasticsearch</text>
+  <text class="d-sub" x="782" y="221">search &amp; listings</text>
+
+  <!-- API reads -->
+  <line class="d-line" x1="516" y1="304" x2="516" y2="242" marker-end="url(#arch-mk)"/>
+  <line class="d-line" x1="680" y1="304" x2="680" y2="242" marker-end="url(#arch-mk)"/>
+  <line class="d-line" x1="844" y1="304" x2="844" y2="242" marker-end="url(#arch-mk)"/>
+
+  <!-- API serving -->
+  <text class="d-label" x="24" y="300">API SERVING</text>
+
+  <rect class="d-node" x="24" y="318" width="180" height="64" rx="6"/>
+  <text class="d-title" x="36" y="345">Frontend</text>
+  <text class="d-sub" x="36" y="365">product pages, storefronts</text>
+
+  <line class="d-line" x1="204" y1="350" x2="436" y2="350" marker-end="url(#arch-mk)"/>
+  <text class="d-sub" x="320" y="340" text-anchor="middle">requests</text>
+
+  <rect class="d-node" x="440" y="304" width="480" height="92" rx="6"/>
+  <text class="d-title" x="456" y="333">API Servers</text>
+  <text class="d-sub" x="456" y="353">Java · Spring Boot · Kubernetes</text>
+  <rect class="d-inner" x="740" y="318" width="164" height="64" rx="5"/>
+  <text class="d-title d-title-sm" x="754" y="344">Caffeine</text>
+  <text class="d-sub" x="754" y="364">in-process local cache</text>
+
+  <!-- Legend -->
+  <line class="d-line-accent" x1="24" y1="430" x2="52" y2="430"/>
+  <text class="d-sub" x="60" y="434">Event ingestion</text>
+  <line class="d-line" x1="172" y1="430" x2="200" y2="430"/>
+  <text class="d-sub" x="208" y="434">API serving</text>
+</svg>

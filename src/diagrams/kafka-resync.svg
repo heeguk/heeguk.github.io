@@ -1,0 +1,55 @@
+<svg viewBox="0 0 970 256" role="img" aria-labelledby="kr-t kr-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="kr-t">Real-time and resync event flow</title>
+  <desc id="kr-d">A real-time topic and a resync topic, whose publishing rate is controlled independently, are merged by Apache NiFi into a single Kafka topic partitioned by product ID. One consumer application reads it, applying real-time events with modification-timestamp logic and resync events with resync-timestamp logic, and writes to MongoDB.</desc>
+  <defs>
+    <marker id="kr-mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk"/></marker>
+    <marker id="kr-mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-mk-accent"/></marker>
+  </defs>
+
+  <!-- Source topics -->
+  <rect class="d-node" x="24" y="46" width="176" height="64" rx="6"/>
+  <text class="d-title" x="40" y="73">Real-time topic</text>
+  <text class="d-sub" x="40" y="93">product updates</text>
+
+  <rect class="d-node-accent" x="24" y="156" width="176" height="64" rx="6"/>
+  <text class="d-title" x="40" y="183">Resync topic</text>
+  <text class="d-sub" x="40" y="203">product resyncs</text>
+  <text class="d-accent-text" x="24" y="244">publishing rate controlled independently</text>
+
+  <path class="d-line" d="M 200 78 L 216 78 L 216 118 L 232 118" marker-end="url(#kr-mk)"/>
+  <path class="d-line-accent" d="M 200 188 L 216 188 L 216 148 L 232 148" marker-end="url(#kr-mka)"/>
+
+  <!-- NiFi -->
+  <rect class="d-node" x="236" y="92" width="120" height="82" rx="6"/>
+  <text class="d-title" x="252" y="127">Apache NiFi</text>
+  <text class="d-sub" x="252" y="147">merges streams</text>
+
+  <line class="d-line" x1="356" y1="133" x2="392" y2="133" marker-end="url(#kr-mk)"/>
+
+  <!-- Merged topic -->
+  <rect class="d-node" x="396" y="92" width="180" height="82" rx="6"/>
+  <text class="d-title" x="412" y="119">Merged topic</text>
+  <text class="d-sub" x="412" y="139">single Kafka topic</text>
+  <text class="d-accent-text" x="412" y="159">partition key: product ID</text>
+
+  <line class="d-line" x1="576" y1="133" x2="612" y2="133" marker-end="url(#kr-mk)"/>
+
+  <!-- Consumer -->
+  <rect class="d-node" x="616" y="40" width="196" height="186" rx="6"/>
+  <text class="d-title" x="632" y="67">Consumer application</text>
+  <text class="d-sub" x="632" y="87">in order, per product</text>
+
+  <rect class="d-inner" x="632" y="104" width="164" height="48" rx="5"/>
+  <text class="d-title d-title-sm" x="646" y="124">Real-time logic</text>
+  <text class="d-sub" x="646" y="142">modification timestamp</text>
+
+  <rect class="d-inner d-inner-accent" x="632" y="162" width="164" height="48" rx="5"/>
+  <text class="d-title d-title-sm" x="646" y="182">Resync logic</text>
+  <text class="d-sub" x="646" y="200">resync timestamp</text>
+
+  <line class="d-line" x1="812" y1="133" x2="846" y2="133" marker-end="url(#kr-mk)"/>
+
+  <!-- MongoDB -->
+  <rect class="d-node" x="850" y="100" width="100" height="66" rx="6"/>
+  <text class="d-title" x="866" y="138">MongoDB</text>
+</svg>
