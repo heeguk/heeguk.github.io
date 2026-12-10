@@ -28,8 +28,10 @@ export const education = [
 ];
 
 export const naver = {
-  intro:
-    'Built and operated backend systems for NAVER Shopping’s product detail pages and online storefronts as part of the Store Display Team.',
+  intro: [
+    'NAVER is one of South Korea’s largest technology companies, best known for its search engine and e-commerce platform.',
+    'I built and operated backend systems for NAVER Shopping’s product detail pages and online storefronts as part of the Store Display Team.',
+  ],
   responsibilities: [
     { title: 'Product Detail APIs', text: 'Serving product and seller data at scale.' },
     { title: 'Store Layout APIs', text: 'Supporting customizable storefront layouts and settings.' },

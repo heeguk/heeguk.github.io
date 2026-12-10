@@ -193,7 +193,7 @@ export function renderHome() {
 
   <section class="block" aria-labelledby="h-naver">
     <h2 class="block-title" id="h-naver">At NAVER</h2>
-    <p class="body-text">${naver.intro}</p>
+    ${naver.intro.map((t) => `<p class="body-text">${t}</p>`).join('')}
     <div class="cells cells-3">
       ${naver.responsibilities
         .map((r) => `<div class="cell"><h3 class="cell-title">${esc(r.title)}</h3><p class="cell-text">${r.text}</p></div>`)
