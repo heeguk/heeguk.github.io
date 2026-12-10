@@ -30,7 +30,6 @@ const icons = {
   menu: icon('<path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/>'),
   chevronUp: icon('<path d="m4.5 10 3.5-3.5 3.5 3.5"/>'),
   chevronDown: icon('<path d="m4.5 6 3.5 3.5L11.5 6"/>'),
-  arrowRight: icon('<path d="M3 8h10M9 4l4 4-4 4"/>'),
   external: icon('<path d="M6 3.5H3.5v9h9V10M9 3.5h3.5V7M12.5 3.5 7 9"/>'),
 };
 
@@ -303,8 +302,6 @@ export function renderProject(p) {
   </div>
 
   ${p.figures?.length ? `<section class="figures" aria-label="Diagrams">${p.figures.map(figure).join('')}</section>` : ''}
-
-  ${next ? `<a class="next-card" href="${projectUrl(next)}"><span class="next-label">Next project</span><span class="next-title">${esc(next.title)} ${icons.arrowRight}</span></a>` : ''}
 </div>`;
 
   return layout({
